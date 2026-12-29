@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101522" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Spy Vision — Memory Challenge</title>
+  </head>
+  <body>
+    <div class="app">
+      <header class="top">
+        <div class="brand">
+          <div class="logo">👁️</div>
+          <div>
+            <h1>SPY VISION</h1>
+            <p>
+              Developer :
+              <a href="https://github.com/joyslab" target="_blank"
+                >Sadman Joy</a
+              >
+            </p>
+          </div>
+        </div>
+        <div class="pill">OFFLINE PARTY GAME</div>
+      </header>
+      <main>
+        <section class="panel" id="setup">
+          <div class="intro">
+            <h2>Ready, agents?</h2>
+            <p>
+              Add your players, memorize the scene, then find what's missing.
+            </p>
+          </div>
+          <div class="setup-grid">
+            <div class="field full">
+              <label>Players</label>
+              <div class="players-list" id="playersList">
+                <div class="player-input-row">
+                  <input
+                    class="player-name"
+                    maxlength="22"
+                    placeholder="Player 1 name"
+                    value="Player 1"
+                    aria-label="Player 1 name"
+                  /><button
+                    class="remove-player"
+                    type="button"
+                    aria-label="Remove player"
+                    disabled
+                  >
+                    ×
+                  </button>
+                </div>
+              </div>
+              <button class="add-player" id="addPlayer" type="button">
+                ＋ Add player
+              </button>
+            </div>
+            <div class="field">
+              <label for="timeSelect">Memory time</label
+              ><select id="timeSelect">
+                <option value="10">10 seconds</option>
+                <option value="15" selected>15 seconds</option>
+                <option value="20">20 seconds</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Difficulty</label>
+              <div class="difficulty" id="difficulty">
+                <button class="diff active" data-level="easy">
+                  <strong>Easy</strong><small>6 objects</small>
+                </button>
+                <button class="diff" data-level="medium">
+                  <strong>Medium</strong><small>9 objects</small>
+                </button>
+                <button class="diff" data-level="hard">
+                  <strong>Hard</strong><small>13 objects</small>
+                </button>
+                <button class="diff" data-level="expert">
+                  <strong>Expert</strong><small>17 objects</small>
+                </button>
+              </div>
+            </div>
+            <div class="full">
+              <button class="primary" id="startBtn" style="width: 100%">
+                Start game →
+              </button>
+            </div>
+          </div>
+        </section>
+        <section class="panel hidden" id="game">
+          <div class="game-head">
+            <div class="player-label" id="playerLabel"></div>
+            <div class="stats">
+              <div class="stat">
+                <small>Round</small><strong id="round">1</strong>
+              </div>
+              <div class="stat">
+                <small>Players</small><strong id="playerCount">2</strong>
+              </div>
+            </div>
+          </div>
+          <div class="timer-wrap" id="timerWrap">
+            <div class="timer-line">
+              <span>Memorize the objects</span
+              ><strong class="timer" id="timer">15</strong>
+            </div>
+            <div class="track"><span id="timerBar"></span></div>
+          </div>
+          <div class="instruction">
+            <h2 id="phaseTitle">Memorize the scene</h2>
+            <p id="phaseText">Remember every object.</p>
+          </div>
+          <div class="emoji-stage">
+            <div
+              class="emoji-cloud"
+              id="emojiCloud"
+              aria-label="Emoji objects"
+            ></div>
+          </div>
+          <div class="phase-note" id="phaseNote"></div>
+          <div class="answer-area hidden" id="answerArea">
+            <div class="instruction">
+              <h2>Agents, submit your answers</h2>
+              <p>Each player enters one answer before scores are revealed.</p>
+            </div>
+            <div class="answer-grid" id="answerGrid"></div>
+            <div class="answer-actions">
+              <span class="answer-status" id="answerStatus"
+                >0 of 2 submitted</span
+              ><button class="primary" id="submitAllBtn">
+                Reveal scores →
+              </button>
+            </div>
+          </div>
+        </section>
+        <section class="panel hidden result" id="result">
+          <div style="font-size: 38px">🏆</div>
+          <h2>Round results</h2>
+          <div class="result-note" id="resultDetail"></div>
+          <table class="score-table">
+            <thead>
+              <tr>
+                <th>Player</th>
+                <th>Answer</th>
+                <th>Result</th>
+                <th>Points</th>
+              </tr>
+            </thead>
+            <tbody id="scoreRows"></tbody>
+          </table>
+          <div class="result-note" id="leaderboard"></div>
+          <div class="result-actions">
+            <button class="primary" id="nextBtn">Next round →</button
+            ><button class="subtle" id="replayBtn">Replay round</button
+            ><button class="subtle" id="homeBtn">New game</button>
+          </div>
+        </section>
+      </main>
+      <div class="footer">
+        SPY VISION · Local multiplayer · No internet required
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
