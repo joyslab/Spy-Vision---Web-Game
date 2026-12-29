@@ -1,4 +1,4 @@
-# 🕵️ Spy Vision
+# 👁️ Spy Vision
 
 **Observe. Remember. Detect.**
 
